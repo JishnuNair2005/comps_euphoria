@@ -45,20 +45,20 @@ h1{font:400 clamp(2.8rem,11vw,9.5rem)/1 "Bebas Neue",Impact,sans-serif;letter-sp
 @keyframes rise{from{opacity:0;transform:translateY(30px);letter-spacing:.3em}}
 .rule{display:flex;align-items:center;justify-content:center;gap:18px}
 .rule b{height:1px;width:min(260px,30vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.mystery{height:clamp(44px,9vh,80px);overflow:visible;animation:tease 3s ease-in-out infinite}
-.mystery path{fill:var(--card);stroke:var(--gold);stroke-width:3;stroke-linejoin:round}
-.mystery text{fill:var(--gold);font:40px "Bebas Neue",Impact,sans-serif;letter-spacing:0}
-:root.light .mystery path{fill:var(--panel)}
-@keyframes tease{50%{transform:translateY(-4px);filter:drop-shadow(0 0 12px #d4af4f)}}
+.rule i{width:12px;height:12px;background:var(--gold);transform:rotate(45deg);animation:spin 4s ease-in-out infinite}
+@keyframes spin{50%{transform:rotate(225deg) scale(1.3)}}
+.season{font:400 clamp(1.5rem,4.2vw,2.8rem)/1.2 "Bebas Neue",Impact,sans-serif;letter-spacing:.16em}
+h1.fancy{font-size:clamp(3rem,13.5vw,10rem);line-height:1.05;padding:.04em 0;
+  background:linear-gradient(100deg,#b8902f 20%,#f6e3a1 40%,#fffbe8 50%,#f6e3a1 60%,#b8902f 80%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #5c4712) drop-shadow(0 0 22px #d4af4f66);
+  animation:rise 1s cubic-bezier(.2,.8,.2,1),shine 4s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
 </style>
 <section class="hero">
-  <p class="season">Something new is coming</p>
-  <h1 id="title">Reveal in</h1>
-  <div class="rule"><b></b>
-    <svg class="mystery" viewBox="0 0 100 90" aria-label="Mystery jersey">
-      <path d="M32 6 L5 20 L14 42 L26 37 V84 H74 V37 L86 42 L95 20 L68 6 Q50 24 32 6Z"/>
-      <text id="mark" x="50" y="62" text-anchor="middle">?</text>
-    </svg><b></b></div>
+  <h1 id="title" class="fancy">Stay tuned!</h1>
+  <p class="season">Something new is coming!</p>
+  <div class="rule"><b></b><i></i><b></b></div>
 </section>
 
 <style>
@@ -81,14 +81,12 @@ h1{font:400 clamp(2.8rem,11vw,9.5rem)/1 "Bebas Neue",Impact,sans-serif;letter-sp
 <div id="board" role="timer" aria-label="Time left to the reveal"></div>
 
 <style>
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:24px}
+footer{display:flex;justify-content:center;text-align:center;gap:18px;border-top:1px solid var(--line);padding-top:24px}
 footer small{display:block;color:var(--muted);font-size:.72rem}
 footer span{color:var(--gold);font-variant-numeric:tabular-nums}
 </style>
 <footer>
-  <div><small>Target (IST)</small><span id="target">--</span></div>
-  <div><small>Current (IST)</small><span id="now">--</span></div>
-  <div><small>Edition</small><span>COMPS // 2026</span></div>
+  <div><small>Edition</small><span>COMPS // 2027</span></div>
 </footer>
 </main>
 
@@ -102,26 +100,25 @@ h1{white-space:nowrap}
   header{justify-content:center;gap:10px;padding-bottom:14px;text-align:center}
   .badge{padding:6px 12px;font-size:.85rem}.sub{width:100%;font-size:.65rem}
   .btns{margin:0}button{padding:8px 10px;font-size:.68rem}
-  h1{font-size:13vw}.season{letter-spacing:.25em;font-size:.72rem}
+  h1.fancy{white-space:normal;font-size:24vw;line-height:.98}.season{letter-spacing:.08em;font-size:4.8vw;margin-top:8px}
   #board{--w:calc((100vw - 82px)/8);flex-wrap:nowrap;gap:12px;padding:26px 0}
   .unit{gap:14px}.digits{gap:2px}.sep{display:none}
   .digit{height:calc(var(--w)*1.9)}
   .face{font-size:calc(var(--w)*1.5);border-radius:5px}
   .digit::before,.digit::after{width:4px;height:16px;top:-8px}
   .label{font-size:.6rem;letter-spacing:.12em;border-top-width:2px}
-  footer{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;padding-top:16px;font-size:.78rem;letter-spacing:.06em}
-  footer small{font-size:.62rem}footer div:last-child{grid-column:1/-1}
-}
+  footer{padding-top:16px;font-size:.85rem;letter-spacing:.1em}
+  footer small{font-size:.62rem}}
 /* Phone held sideways */
 @media (max-height:500px) and (orientation:landscape){
   body{padding:6px}
   main{min-height:calc(100svh - 12px);padding:10px 20px}
-  header{padding-bottom:8px}.sub,footer div:last-child{display:none}
+  header{padding-bottom:8px}.sub,footer small{display:none}
   .hero{padding:6px 0 0}.season,.rule{display:none}
-  h1{font-size:13vh}
+  h1.fancy{font-size:17vh}
   #board{--w:min(6.4vw,11vh);flex-wrap:nowrap;gap:14px;padding:18px 0 10px}
   .unit{min-width:0;gap:10px}.sep{display:none}
-  footer{display:flex;justify-content:space-between;padding-top:8px;text-align:left;font-size:.75rem}
+  footer{padding-top:8px;font-size:.75rem}
 }
 </style>
 
@@ -133,8 +130,6 @@ const KICKOFF = "2026-12-25T12:00:00+05:30";
 const $ = id => document.getElementById(id);
 const target = new Date(KICKOFF).getTime();
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const fmt = new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata", day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit"});
-$("target").textContent = fmt.format(target);
 
 const names = ["Days","Hours","Minutes","Seconds"];
 const split = ms => {
@@ -184,6 +179,17 @@ const groups = first.map((v, i) => {
 });
 
 let done = false;
+// Shrink the headline until it fits, whichever font has loaded
+function fitTitle(){
+  const h = $("title");
+  h.style.fontSize = "";
+  while (h.scrollWidth > h.clientWidth && parseFloat(getComputedStyle(h).fontSize) > 24)
+    h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * .96 + "px";
+}
+addEventListener("resize", fitTitle);
+document.fonts.ready.then(fitTitle);
+fitTitle();
+
 function tick(){
   const now = Date.now();
   split(target - now).forEach((v, i) => {
@@ -191,8 +197,7 @@ function tick(){
     const str = String(v).padStart(row.children.length, "0");
     [...row.children].forEach((d, j) => setDigit(d, str[j]));
   });
-  $("now").textContent = fmt.format(now);
-  if (!done && now >= target){ done = true; $("title").textContent = "Revealed!"; $("mark").textContent = "★"; celebrate(); }
+  if (!done && now >= target){ done = true; $("title").textContent = "Revealed!"; fitTitle(); celebrate(); }
   setTimeout(tick, 1000 - (Date.now() % 1000) + 10); // stays aligned, no drift
 }
 
