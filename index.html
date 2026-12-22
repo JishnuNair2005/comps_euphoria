@@ -70,7 +70,6 @@ h1{font:400 clamp(2.8rem,11vw,9.5rem)/1 "Bebas Neue",Impact,sans-serif;letter-sp
 .sep{display:flex;flex-direction:column;gap:22px;padding-top:calc(var(--w)*.45)}
 .sep i{width:11px;height:11px;background:var(--gold);transform:rotate(45deg);animation:blink 1s steps(2,jump-none) infinite}
 @keyframes blink{50%{opacity:.3}}
-@media (max-width:640px){#board{--w:17vw;gap:34px 26px}.sep{display:none}.unit{min-width:40%}}
 </style>
 <div id="board" role="timer" aria-label="Time left to kickoff"></div>
 
@@ -85,6 +84,39 @@ footer span{color:var(--gold);font-variant-numeric:tabular-nums}
   <div><small>Edition</small><span>COMPS // 2026</span></div>
 </footer>
 </main>
+
+<style>
+/* Phones: same layout as desktop, one row, one screen */
+h1{white-space:nowrap}
+@media (max-width:640px){
+  body{padding:8px;letter-spacing:.1em}
+  main{min-height:calc(100vh - 16px);min-height:calc(100svh - 16px);padding:18px 12px}
+  .corner{width:22px;height:22px;border-width:3px 0 0 3px}
+  header{justify-content:center;gap:10px;padding-bottom:14px;text-align:center}
+  .badge{padding:6px 12px;font-size:.85rem}.sub{width:100%;font-size:.65rem}
+  .btns{margin:0}button{padding:8px 10px;font-size:.68rem}
+  h1{font-size:13vw}
+  #board{--w:calc((100vw - 82px)/8);flex-wrap:nowrap;gap:12px;padding:26px 0}
+  .unit{gap:14px}.digits{gap:2px}.sep{display:none}
+  .digit{height:calc(var(--w)*1.9)}
+  .face{font-size:calc(var(--w)*1.5);border-radius:5px}
+  .digit::before,.digit::after{width:4px;height:16px;top:-8px}
+  .label{font-size:.6rem;letter-spacing:.12em;border-top-width:2px}
+  footer{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;padding-top:16px;font-size:.78rem;letter-spacing:.06em}
+  footer small{font-size:.62rem}footer div:last-child{grid-column:1/-1}
+}
+/* Phone held sideways */
+@media (max-height:500px) and (orientation:landscape){
+  body{padding:6px}
+  main{min-height:calc(100svh - 12px);padding:10px 20px}
+  header{padding-bottom:8px}.sub,footer div:last-child{display:none}
+  .hero{padding:6px 0 0}.season,.rule{display:none}
+  h1{font-size:13vh}
+  #board{--w:min(6.4vw,11vh);flex-wrap:nowrap;gap:14px;padding:18px 0 10px}
+  .unit{min-width:0;gap:10px}.sep{display:none}
+  footer{display:flex;justify-content:space-between;padding-top:8px;text-align:left;font-size:.75rem}
+}
+</style>
 
 <script>
 // ===== CHANGE THIS: kickoff date and time in IST =====
@@ -198,6 +230,7 @@ $("theme").onclick = () => {
   const light = document.documentElement.classList.toggle("light");
   $("theme").textContent = light ? "● Stadium dark" : "● Poster light";
 };
+if (!document.documentElement.requestFullscreen) $("full").hidden = true; // iPhone
 $("full").onclick = () => {
   const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
   p?.catch(() => {});
