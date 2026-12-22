@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>COMPS Kickoff Countdown</title>
-<meta name="claude:search" content="A black and gold countdown to kickoff in IST, styled like a flip scoreboard where cards swing up over metal rings. Has a light poster theme, full screen mode and confetti at zero.">
+<title>COMPS Reveal Countdown</title>
+<meta name="claude:search" content="A black and gold countdown to a surprise reveal in IST, styled like a flip scoreboard where cards swing up over metal rings. Has a light poster theme, full screen mode and confetti at zero.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;700&display=swap">
 <style>
@@ -45,13 +45,20 @@ h1{font:400 clamp(2.8rem,11vw,9.5rem)/1 "Bebas Neue",Impact,sans-serif;letter-sp
 @keyframes rise{from{opacity:0;transform:translateY(30px);letter-spacing:.3em}}
 .rule{display:flex;align-items:center;justify-content:center;gap:18px}
 .rule b{height:1px;width:min(260px,30vw);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.rule i{width:12px;height:12px;background:var(--gold);transform:rotate(45deg);animation:spin 4s ease-in-out infinite}
-@keyframes spin{50%{transform:rotate(225deg) scale(1.3)}}
+.mystery{height:clamp(44px,9vh,80px);overflow:visible;animation:tease 3s ease-in-out infinite}
+.mystery path{fill:var(--card);stroke:var(--gold);stroke-width:3;stroke-linejoin:round}
+.mystery text{fill:var(--gold);font:40px "Bebas Neue",Impact,sans-serif;letter-spacing:0}
+:root.light .mystery path{fill:var(--panel)}
+@keyframes tease{50%{transform:translateY(-4px);filter:drop-shadow(0 0 12px #d4af4f)}}
 </style>
 <section class="hero">
-  <p class="season">Season Edition</p>
-  <h1 id="title">Kickoff in</h1>
-  <div class="rule"><b></b><i></i><b></b></div>
+  <p class="season">Something new is coming</p>
+  <h1 id="title">Reveal in</h1>
+  <div class="rule"><b></b>
+    <svg class="mystery" viewBox="0 0 100 90" aria-label="Mystery jersey">
+      <path d="M32 6 L5 20 L14 42 L26 37 V84 H74 V37 L86 42 L95 20 L68 6 Q50 24 32 6Z"/>
+      <text id="mark" x="50" y="62" text-anchor="middle">?</text>
+    </svg><b></b></div>
 </section>
 
 <style>
@@ -71,7 +78,7 @@ h1{font:400 clamp(2.8rem,11vw,9.5rem)/1 "Bebas Neue",Impact,sans-serif;letter-sp
 .sep i{width:11px;height:11px;background:var(--gold);transform:rotate(45deg);animation:blink 1s steps(2,jump-none) infinite}
 @keyframes blink{50%{opacity:.3}}
 </style>
-<div id="board" role="timer" aria-label="Time left to kickoff"></div>
+<div id="board" role="timer" aria-label="Time left to the reveal"></div>
 
 <style>
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;border-top:1px solid var(--line);padding-top:24px}
@@ -95,7 +102,7 @@ h1{white-space:nowrap}
   header{justify-content:center;gap:10px;padding-bottom:14px;text-align:center}
   .badge{padding:6px 12px;font-size:.85rem}.sub{width:100%;font-size:.65rem}
   .btns{margin:0}button{padding:8px 10px;font-size:.68rem}
-  h1{font-size:13vw}
+  h1{font-size:13vw}.season{letter-spacing:.25em;font-size:.72rem}
   #board{--w:calc((100vw - 82px)/8);flex-wrap:nowrap;gap:12px;padding:26px 0}
   .unit{gap:14px}.digits{gap:2px}.sep{display:none}
   .digit{height:calc(var(--w)*1.9)}
@@ -119,8 +126,8 @@ h1{white-space:nowrap}
 </style>
 
 <script>
-// ===== CHANGE THIS: kickoff date and time in IST =====
-const KICKOFF = "2027-01-01T10:00:00+05:30";
+// ===== CHANGE THIS: reveal date and time in IST =====
+const KICKOFF = "2026-12-25T12:00:00+05:30";
 // =====================================================
 
 const $ = id => document.getElementById(id);
@@ -185,7 +192,7 @@ function tick(){
     [...row.children].forEach((d, j) => setDigit(d, str[j]));
   });
   $("now").textContent = fmt.format(now);
-  if (!done && now >= target){ done = true; $("title").textContent = "Kickoff!"; celebrate(); }
+  if (!done && now >= target){ done = true; $("title").textContent = "Revealed!"; $("mark").textContent = "★"; celebrate(); }
   setTimeout(tick, 1000 - (Date.now() % 1000) + 10); // stays aligned, no drift
 }
 
