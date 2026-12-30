@@ -57,7 +57,7 @@ h1.fancy{font-size:clamp(3rem,13.5vw,10rem);line-height:1.05;padding:.04em 0;
 </style>
 <section class="hero">
   <h1 id="title" class="fancy">COMPS 2027</h1>
-  <p class="season">Something new is coming!</p>
+  <p id="season" class="season">Something new is coming!</p>
   <div class="rule"><b></b><i></i><b></b></div>
 </section>
 
@@ -79,6 +79,30 @@ h1.fancy{font-size:clamp(3rem,13.5vw,10rem);line-height:1.05;padding:.04em 0;
 @keyframes blink{50%{opacity:.3}}
 </style>
 <div id="board" role="timer" aria-label="Time left to the reveal"></div>
+
+<style>
+/* Takes the scoreboard's place at zero; styled like the cards and rings */
+#board[hidden],#reveal[hidden]{display:none}
+#reveal{display:flex;flex-direction:column;align-items:center;gap:18px;margin:auto 0;padding:42px 0 34px;text-align:center;animation:rise-in .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise-in{from{opacity:0;transform:translateY(24px)}}
+#go{position:relative;display:block;max-width:100%;padding:.38em 1.3em .28em;border-radius:8px;border:1px solid #f6e3a1;color:#141414;text-decoration:none;text-align:center;
+  font:400 clamp(1.9rem,5vw,3.2rem)/1.15 "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;
+  background:linear-gradient(100deg,#c49b36 20%,#f6e3a1 40%,#fffbe8 50%,#f6e3a1 60%,#c49b36 80%);background-size:250% 100%;
+  box-shadow:0 6px 0 #5c4712,0 18px 34px #0007,0 0 34px #d4af4f55;animation:shine 4s linear infinite}
+#go::before,#go::after{content:"";position:absolute;top:-12px;width:7px;height:22px;border-radius:6px;background:linear-gradient(90deg,#6d5516,#f3dc8e,#7d621b)}
+#go::before{left:18%}#go::after{right:18%}
+#go:hover{filter:brightness(1.07)}
+#go{white-space:nowrap}
+@media (max-width:640px){#go{width:100%;padding:.45em .3em .35em;font-size:7.6vw;letter-spacing:.08em}}
+#go:active{transform:translateY(3px);box-shadow:0 3px 0 #5c4712,0 10px 22px #0007}
+#go:focus-visible{outline:2px solid var(--ink);outline-offset:6px}
+#reveal small{color:var(--muted);font-size:.75rem;letter-spacing:.1em;text-transform:none;overflow-wrap:anywhere;max-width:100%}
+@media (max-height:500px) and (orientation:landscape){#reveal{padding:18px 0 10px;gap:10px}#go{font-size:11vh}}
+</style>
+<div id="reveal" hidden>
+  <a id="go">Enter the reveal →</a>
+  <small id="go-url"></small>
+</div>
 
 <style>
 footer{display:flex;justify-content:center;text-align:center;gap:18px;border-top:1px solid var(--line);padding-top:24px}
@@ -126,6 +150,8 @@ h1{white-space:nowrap}
 // ===== CHANGE THIS: reveal date and time in IST =====
 const KICKOFF = "2026-12-30T18:00:00+05:30";
 // =====================================================
+// The link shown at zero (encoded so it isn't readable at a glance in the source)
+const LINK = atob("aHR0cHM6Ly9jb21wc2V1cGhvcmlhMjAyNy1maXZlLnZlcmNlbC5hcHAv");
 
 const $ = id => document.getElementById(id);
 const target = new Date(KICKOFF).getTime();
@@ -190,6 +216,18 @@ addEventListener("resize", fitTitle);
 document.fonts.ready.then(fitTitle);
 fitTitle();
 
+// Swap the scoreboard for the link
+function reveal(){
+  $("title").textContent = "Revealed!";
+  $("season").textContent = "The wait is over";
+  $("go").href = LINK;
+  $("go-url").textContent = LINK.replace(/^https:\/\/|\/$/g, "");
+  $("board").hidden = true;
+  $("reveal").hidden = false;
+  fitTitle();
+  celebrate();
+}
+
 function tick(){
   const now = Date.now();
   split(target - now).forEach((v, i) => {
@@ -197,7 +235,7 @@ function tick(){
     const str = String(v).padStart(row.children.length, "0");
     [...row.children].forEach((d, j) => setDigit(d, str[j]));
   });
-  if (!done && now >= target){ done = true; $("title").textContent = "Revealed!"; fitTitle(); celebrate(); }
+  if (!done && now >= target){ done = true; reveal(); }
   setTimeout(tick, 1000 - (Date.now() % 1000) + 10); // stays aligned, no drift
 }
 
